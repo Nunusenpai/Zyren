@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel = "stylesheet" href="https://w2087919.users.ecs.westminster.ac.uk/zyren/website.css">
+    <title>Content_ST1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #c1e1e3;
+            margin-bottom: 100px;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+        }
+        .nav-menu {
+            background: #81aca8;
+            padding: 10px;
+            position: fixed;
+            top: 100px;
+            left: 0;
+            width: 200px;
+            height: auto;
+            min-height: 75vh;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 8px;
+    
+        }
+        .nav-menu img {
+            width: 150px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .nav-menu ul {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+        }
+        .nav-menu ul li {
+            margin: 10px 0;
+        }
+        .nav-menu ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            display: block;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 2px 2px 5px rgba(255, 255, 255, 0.2);
+            font-weight: bold;
+        }
+        .nav-menu ul li:nth-child(1) a { background-color: #a3cc88; } /* Red */
+        .nav-menu ul li:nth-child(2) a { background-color: #e7cd9d; } /* Orange */
+        .nav-menu ul li:nth-child(3) a { background-color: #d891a9; } /* Blue */
+        .nav-menu ul li:nth-child(4) a { background-color: #96f1bc; } /* Green */
+        .nav-menu ul li:nth-child(5) a { background-color: #d4a0eb; } /* Purple */
+        .nav-menu ul li:nth-child(6) a { background-color: #78a4dd; } /* Pink */
+
+        .nav-menu ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .content {
+            margin-left: 220px;
+            
+        }
+        h1 {
+            text-align: center;
+            background-color: #f39c12;
+            color: #276861;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        h2 {
+            color: #3c8f7b;
+        }
+        .section-card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .go-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+        }
+        .go-to-top img {
+            width: 40px;
+            height: 40px;
+            display: block;
+            border: 2px solid red;
+        }
+        .go-to-top img:hover {
+            transform: scale(1.1);
+        }
+        img {
+            width: 50%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 10px;
+            margin: 10px auto;
+            display: block;
+        }
+        .box-2 a {
+            background-color: rgb(49, 122, 124);
+            color: rgb(255, 255, 255);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            text-align: center;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href = "https://w2087919.users.ecs.westminster.ac.uk/zyren/home.html" class = "button">Home</a>
+            <a href = "https://w2107392.users.ecs.westminster.ac.uk/zyren/volunteer.html" class = "button">Volunteer</a>
+            <a href = "https://w2087919.users.ecs.westminster.ac.uk/zyren/table.html" class = "button">Table</a>
+            <a href = "https://w2100255.users.ecs.westminster.ac.uk/zyren/profile.html" class = "button">User Profile</a>
+            <a href = "https://w2074723.users.ecs.westminster.ac.uk/zyren/feedback.html" class = "button">Feedback</a>
+            <a href = "https://w2100255.users.ecs.westminster.ac.uk/zyren/sitemap.html" class = "button">Sitemap</a>
+            <a href = "https://w2074723.users.ecs.westminster.ac.uk/zyren/team.html" class = "button">Team</a>
+        </nav>
+    </header>
+    <div class="nav-menu">
+        <img src="img/logo2.jpg" alt="logo2">
+        <ul>
+            <li><a href="#what-is-nutrition">What is Nutrition?</a></li>
+            <li><a href="#macronutrients">Macronutrients</a></li>
+            <li><a href="#micronutrients">Micronutrients</a></li>
+            <li><a href="#mental-health">Mental Health</a></li>
+            <li><a href="#diet-patterns">Dietary Patterns</a></li>
+            <li><a href="#hydration">Hydration</a></li>
+        </ul>
+    </div>
+
+    <div class="content container">
+        <h1>Zyren - Nutrition for Good Health and Well-Being</h1>
+        
+        <section id="what-is-nutrition" class="section-card">
+            <h2>What is Nutrition? Why Do We Need It?</h2>
+            <p>Maintaining good health and well-being through nutrition involves balancing macronutrients, ensuring adequate intake of micronutrients, understanding the impact of diet on mental health, adopting healthy dietary patterns, and prioritising hydration. By making informed choices, individuals can enhance their overall health, prevent chronic diseases, and support both physical and mental well-being.</p>
+            <img src="img/nutrition.jpeg" alt="nutrition">
+        </section>
+        
+        <section id="macronutrients" class="section-card">
+            <h2>Macronutrients and Their Role in Health</h2>
+            <p>Macronutrients are the primary sources of energy for the body and are essential for growth, repair, and overall function. They provide energy and support vital physiological processes. The three macronutrients are:</p>
+            <ul>
+                <li><strong>Carbohydrates:</strong> Provide the body's primary source of energy (glucose). They can be found in whole grains, fruits, vegetables, legumes, dairy products. While simple carbohydrates provide quick energy, complex carbohydrates, such as fibre-rich foods, offer sustained energy and aid digestion. Excessive intake of refined carbohydrates, however, can contribute to weight gain and metabolic disorders.</li>
+                <li><strong>Proteins:</strong> Proteins are vital for building and repairing tissues, producing enzymes and hormones, and supporting immune function. They are found in lean meats, poultry, fish, dairy, legumes, and nuts. Consuming adequate protein helps maintain muscle mass and overall health. Processed meats (sausages, bacon) contain high amounts of sodium and preservatives.</li>
+                <li><strong>Fats:</strong> Fats, often misunderstood, are essential for long-term energy storage, brain function, hormone production, and vitamin absorption. Healthy fats, such as monounsaturated and polyunsaturated fats found in nuts, seeds, avocados, and fatty fish, promote cardiovascular health. Saturated fats, primarily found in animal products, should be consumed in moderation, while trans fats, present in processed and fried foods, should be avoided due to their association with heart disease.</li>
+            </ul>
+            <img src="img/macronutrients1.jpg" alt="macronutrients1">
+        </section>
+        
+        <section id="micronutrients" class="section-card">
+            <h2>Micronutrients: Vitamins and Minerals</h2>
+            <p>Vitamins and minerals, which are crucial for various body functions, including immune support, bone health, and metabolism. Unlike macronutrients, they do not provide energy but are crucial for metabolism, immune function, growth, and development..</p>
+            <ul>
+                <li><strong>Vitamins:</strong> A, B, C, D, E, and K play unique roles in the body.  Vitamin A for vision, B vitamins for energy metabolism, red blood cell production, brain function, Vitamins C is powerful antioxidant that boosts the immune system. Vitamin D is for calcium absorption and bone health, Vitamin E protects cells from damage and Vitamin K plays a key role in blood clotting and bone health.</li>
+                <li><strong>Minerals:</strong> Iron, calcium, magnesium, and zinc support different physiological functions. Iron is essential for oxygen transport in the blood and energy production, Calcium supports strong bones and teeth, muscle function, and nerve transmission, Magnesium plays a role in muscle relaxation, nerve function and Zinc is crucial for immune function, wound healing.</li>
+            </ul>
+            <img src="img/micronutrients.jpg" alt="micronutrients">
+        </section>
+        
+        <section id="mental-health" class="section-card">
+            <h2>The Impact of Nutrition on Mental Health</h2>
+            <p>Nutrition plays a crucial role in mental health, influencing brain function, mood, and overall well-being. A well-balanced diet rich in essential nutrients supports cognitive function, emotional stability, and mental resilience, while poor nutrition can contribute to mood disorders, stress, and cognitive decline. Healthy fats, especially omega-3 fatty acids found in fatty fish, flaxseeds, and walnuts, play a significant role in brain function and reduce the risk of depression and anxiety.</p>
+            <ul>
+                <li><strong>B Vitamins</strong> (found in leafy greens, eggs, and whole grains) – Essential for neurotransmitter production and reducing brain fog.</li>
+                <li><strong>Probiotics</strong> (found in yogurt, kimchi, kombucha) – Promote a healthy gut microbiome, which impacts mood and cognition.</li>
+            </ul>
+            <img src="img/omega3.png" alt="omega3">
+        </section>
+        
+        <section id="diet-patterns" class="section-card">
+            <h2>Dietary Patterns for Long-Term Health</h2>
+            <p>Adopting healthy dietary patterns is essential for maintaining long-term health, preventing chronic diseases, and promoting overall well-being. A balanced diet provides the necessary nutrients for optimal body function while reducing the risk of obesity, diabetes, heart disease, and other health conditions. Various dietary patterns have been studied for their benefits in supporting long-term health, emphasising whole, nutrient-dense foods while minimising processed and unhealthy options.</p>
+            <ul>
+                <li><strong>Mediterranean Diet:</strong> Focuses on fruits, vegetables, legumes, nuts, seeds, and healthy fats, particularly olive oil. It also includes moderate consumption of fish, poultry, and dairy, while limiting red meat and processed foods. This diet is rich in antioxidants, omega-3 fatty acids, and fibre, contributing to heart health, brain function, and reduced inflammation.</li>
+                <li><strong>Plant-Based Diet:</strong> Emphasises whole, plant-derived foods. Plant-based diets are rich in fibre, vitamins, minerals, and antioxidants, supporting digestive health, reducing inflammation, and lowering the risk of chronic diseases such as type 2 diabetes and heart disease. However, individuals following a plant-based diet should ensure adequate intake of essential nutrients such as vitamin B12, iron, and omega-3 fatty acids.</li>
+                <li><strong>Low-carb & Ketogenic Diet:</strong> Low-carb, high-fat diet beneficial for weight management and improved blood sugar control, making them beneficial for individuals with obesity or type 2 diabetes. However, long-term adherence and potential risks, such as nutrient deficiencies and cardiovascular concerns, should be considered when following a strict low-carb regimen.</li>
+            </ul>
+            <img src="img/diet.jpg" alt="diet">
+        </section>
+        
+        <section id="hydration" class="section-card">
+            <h2>Hydration and Its Role in Overall Well-being</h2>
+            <p>Hydration plays a fundamental role in maintaining overall health and well-being. Water is essential for nearly every bodily function, including temperature regulation, digestion, circulation, and cellular processes. Since the human body is composed of approximately 60% water, maintaining proper hydration is crucial for optimal physical and mental performance.</p>
+            <p>The amount of water needed varies based on factors such as age, weight, climate, and physical activity levels. General recommendations include: </p>
+            <p><strong>Men:</strong> Around 3.7 litres per day<br>
+               <strong>Women:</strong> Around 2.7 litres per day<br>
+               However, individuals engaging in intense exercise or living in hot climates may require more water to compensate for fluid loss through sweat.</p>
+            <ul>
+                <li><strong>Dehydration</strong> can cause headaches, fatigue, and confusion.</li>
+                <li><strong>Best hydration</strong> sources include water, herbal teas, and water-rich fruits.</li>
+            </ul>
+            <img src="img/hydration.png" alt="hydration">
+        </section>
+    </div>
+    
+    <a href="#" class="go-to-top">
+        <img src="img/gotop.png" alt="go-to-top">
+    </a>
+    <footer>
+        <div class="box-2"> <a href="https://w2107392.users.ecs.westminster.ac.uk/zyren/pageEditor_ST1.html"> Student 1 Page Editor</a>
+        </div>
+        <p> Privacy Policy | Cookie Policy | Terms & Conditions </p>
+        <p>  ©2025 Good Health and Well-Being By Zyren </p>
+    </footer>
+</body>
+</html>

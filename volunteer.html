@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset = "UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel = "stylesheet" href="https://w2087919.users.ecs.westminster.ac.uk/zyren/website.css">
+    <title>Volunteer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #c1e1e3;
+            margin-bottom: 200px;
+            
+        }
+        .my-header {
+            background: url('img/header.jpg') no-repeat center center/cover;
+            color: rgb(3, 2, 10);
+            padding: 50px 25px;
+            position: relative
+        }
+        .filter-dropdown {
+            margin: 10px;
+            padding: 5px;
+        }
+        .volunteer-programs {
+            padding: 20px;
+        }
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding-bottom: 10px;
+        }
+        .card {
+            background: #fcf0fc;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(115, 106, 199, 0.1);
+            min-width: 250px;
+            text-align: center;
+            justify-content: space-between;
+            min-height: 520px;
+        }
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px
+
+        }
+        .card p{
+            flex-grow: 1;
+        }
+        .detail-container {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .details-box {
+            background:#e3e3e3;
+            padding:10px;
+            border-radius:5px;
+            flex: 1;
+            margin: 5px;
+            text-align: center;
+        }    
+        .apply-btn {
+            background: #7b64e4;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px auto 0 auto;
+            width: 50%;
+            display: block;
+            transition: transform 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .apply-btn:hover {
+            background: #458b54;
+            transform: scale(1.05);
+        }
+        .table-container {
+            background: url('img/halloffame.webp') no-repeat center center/cover;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        .volunteer-table {
+            max-width: 80%;
+            margin: 0 auto;
+            text-align: center;
+            border-collapse: collapse;
+        }
+        .volunteer-table th, .volunteer-table td {
+            border: 1px solid white;
+            padding: 10px;
+        }
+
+        .reviews {
+            padding: 20px;
+            background: white;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .rating {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .review-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .reviewer {
+            font-style: italic;
+        }
+        .feedback {
+            padding: 20px;
+            background: white;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .emoji-rating {
+            text-align: center;
+            font-size: 24px;
+            margin: 10px 0;
+        }
+        .emoji-rating label {
+            cursor: pointer;
+            margin: 0 10px;
+            transition: 0.2s ease-in-out;
+        }
+        .emoji-rating input {
+            display: none;
+        }
+
+        .emoji-rating label span {
+            display: inline-block;
+            transition: 0.2s ease-in-out;
+        }
+
+        .emoji-rating label:hover span {
+            transform: scale(1.2);
+        }
+
+        .emoji-rating input:checked + span {
+            transform: scale(1.3);
+            text-shadow: 0 0 10px rgba(112, 21, 197, 0.767);
+        }
+
+        .submit-btn, .cancel-btn {
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        .submit-btn {
+            background: #968edf;
+            color: #ffffff;
+        }
+        .submit-btn:hover {
+            background: #7b64e4;
+        }
+        .cancel-btn {
+            background: gray;
+            color: white;
+        }
+        .cancel-btn:hover {
+            background: darkgray;
+        }
+        .box {
+            background-color: rgb(255, 234, 252);
+            color: rgb(83, 54, 163);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            text-align: center;
+            margin-top: 5px;
+        }
+        .box-2 a {
+            background-color: rgb(49, 122, 124);
+            color: rgb(255, 255, 255);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            text-align: center;
+            margin-top: 5px;
+        }
+        .go-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+        }
+        .go-to-top img {
+            width: 40px;
+            height: 40px;
+            display: block;
+            border: 2px solid red;
+        }
+        .go-to-top img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href = "https://w2087919.users.ecs.westminster.ac.uk/zyren/home.html" class = "button">Home</a>
+            <a href = "https://w2107392.users.ecs.westminster.ac.uk/zyren/volunteer.html" class = "button">Volunteer</a>
+            <a href = "https://w2087919.users.ecs.westminster.ac.uk/zyren/table.html" class = "button">Table</a>
+            <a href = "https://w2100255.users.ecs.westminster.ac.uk/zyren/profile.html" class = "button">User Profile</a>
+            <a href = "https://w2074723.users.ecs.westminster.ac.uk/zyren/feedback.html" class = "button">Feedback</a>
+            <a href = "https://w2100255.users.ecs.westminster.ac.uk/zyren/sitemap.html" class = "button">Sitemap</a>
+            <a href = "https://w2074723.users.ecs.westminster.ac.uk/zyren/team.html" class = "button">Team</a>
+        </nav>
+    </header>
+    <div class="my-header">
+        <h1 style="color: #ffffff;"> Our Volunteer Programs </h1>
+        <label for= "filter"> Sort by:</label>
+        <select id="filter" class="filter-dropdown">
+            <option>Most Popular</option>
+            <option>Lowest Price</option>
+            <option>Longest Duration</option>
+        </select>
+    </div>
+    
+    <section class="volunteer-programs">
+        <div class="scroll-container">
+            <div class="card">
+                <h2>Mental Health Yoga 🧘‍♂️</h2>
+                <img src="img/yoga.jpg" alt="Yoga Class">
+                <p>Our yoga classes encourage deep breathing and mindfulness to lower cortisol levels and improve sleep.
+                   It boosts your mood, energy and relaxation. Having regular yoga in your routine helps with flexibility & posture.
+                   Yoga is great for mental well-being as well as works as physical workout.
+                </p>
+                <div class="details-container">
+                    <div class="details-box"><strong>Age Limit: 16+</strong></div>
+                    <div class="details-box"><strong>📅 Duration: Weekly</strong></div>
+                    <div class="details-box"><strong>Fee: £85/week</strong></div>
+                    <div class="details-box"><strong>Day: Monday - Saturday </strong></div>
+                    <div class="details-box"><strong>🕒: 2 hours </strong></div><br>
+                </div>
+                <button class="apply-btn">Apply</button>
+            </div>
+            <div class="card">
+                <h2>Parkrun Event 🏃‍♀️</h2>
+                <img src="img/parkrun.jpg" alt="Parkrun">
+                <p>Every step you take helps a great cause!  Whether you walk, jog or run - This event is for all fitness level.
+                   All membership money will be spent on aid stations for snacks and drinks.
+                   Rest of the money will be donated towards our cookery classes. All meals cooked in our sessions go directly to those in need.</p>
+                <div class="details-container">
+                    <div class="details-box"><strong>Age Limit: 16+</strong></div>
+                    <div class="details-box"><strong>📅 Duration: Weekly</strong></div>
+                    <div class="details-box"><strong>Fee: £30/week</strong></div>
+                    <div class="details-box"><strong>Day: Saturday and Sunday </strong></div>
+                    <div class="details-box"><strong>🕒: 1 - 2 hours </strong></div><br>
+                </div>
+                <button class="apply-btn">Apply</button>
+            </div>
+            <div class="card">
+                <h2>Group Walk 🚶</h2>
+                <img src="img/groupwalk.jpg" alt="Group Walk">
+                <p>Be a Companion, Make a Difference! Walk with individuals experiencing mental health challenges, provide friendly support.
+                   Boost your mental and physical well-being.
+                   All membership money will be donated towards our cookery classes. All meals cooked in our sessions go directly to those in need.
+                   </p>
+                <div class="details-container">
+                    <div class="details-box"><strong>Age Limit: 16+</strong></div>
+                    <div class="details-box"><strong>📅 Duration: 3x Weekly</strong></div>
+                    <div class="details-box"><strong>Fee: £20/week</strong></div>
+                    <div class="details-box"><strong>Day: Monday - Friday </strong></div>
+                    <div class="details-box"><strong>🕒: 2 - 3 hours</strong></div><br>
+                </div>
+                <button class="apply-btn">Apply</button>
+            </div>
+            <div class="card">
+                <h2>Cooking Class 👨‍🍳</h2>
+                <img src="img/cooking.jpg" alt="Cooking Class">
+                <p>Love cooking? Love giving back? Join our heartwarming cooking sessions and help feed those in need.
+                   We hold two cooking sessions per month. One where volunteers cook and enjoy the meal together and another where we cook and distribute to homeless individuals and various shelters. </p>
+                <div class="details-container">
+                    <div class="details-box"><strong>Age Limit: 16+</strong></div>
+                    <div class="details-box"><strong>📅 Duration: Monthly</strong></div>
+                    <div class="details-box"><strong>Fee: £40/month </strong></div>
+                    <div class="details-box"><strong>Day: Saturday twice a month </strong></div>
+                    <div class="details-box"><strong>🕒: 5 - 10 hours </strong></div><br>
+                </div>
+                <button class="apply-btn">Apply</button>
+            </div>
+        </div>
+    </section>    
+        <section class="volunteer-table">
+            <h2>Our Top Contributing Volunteers 👏 </h2>
+            <div class="table-container">
+                <table style="width:100%; text-align:center; border-collapse: collapse; color: white;">
+                <tr style="background-color: rgba(45, 85, 73, 0.541);">
+                    <th>Program</th>
+                    <th>Volunteers 🥇</th>
+                    <th>Contribution</th>
+                    <th>Volunteers 🥈</th>
+                    <th>Contribution</th>
+                    <th>Volunteers 🥉</th>
+                    <th>Contribution</th>
+                </tr>
+                <tr>
+                    <td>Mental Health Yoga 🧘‍♂️</td>
+                    <td>Toby M</td>
+                    <td>60 hours</td>
+                    <td>Pujan G</td>
+                    <td>45 hours</td>
+                    <td>Som L</td>
+                    <td>44 hours</td>
+                </tr>
+                <tr>
+                    <td>Parkrun Event 🏃‍♀️</td>
+                    <td>Mehak K.S</td>
+                    <td>40 hours</td>
+                    <td>Austin R</td>
+                    <td>36 hours</td>
+                    <td>Manjil G</td>
+                    <td>20 hours</td>
+                </tr>
+                <tr>
+                    <td>Group Walk 🚶</td>
+                    <td>Nunu R</td>
+                    <td>85 hours</td>
+                    <td>Tae G   </td>
+                    <td>72 hours</td>
+                    <td>Binaya L</td>
+                    <td>20 hours</td>
+                </tr>
+                <tr>
+                    <td>Cooking Class 👨‍🍳</td>
+                    <td>Shaveen F</td>
+                    <td>50 hours</td>
+                    <td>Shasank R</td>
+                    <td>35 hours</td>
+                    <td>Nisana G</td>
+                    <td>20 hours</td>
+
+                </tr>
+                </table>
+            </div>
+       </section>
+        
+    
+
+    <section class="reviews">
+        <h2 style="color: #ad70f3;">Ratings & Reviews ⭐⭐⭐⭐⭐ 9.8/10</h2>
+        <p style="color:#d86cb8;" class="rating">9.8/10 <span> Life-changing🔥 (600 Reviews)</span></p>
+        <div class="review-card">
+            <h3>10/10 Excellent 😊</h3>
+            <p>Yoga helped me reduce stress and improve my sleep. My mental health is lot better and my posture too. Highly recommend! <a href="volunteer.html">See More</a></p>
+            <p class="reviewer">- Toby M, 14 Feb, 2024</p>
+        </div>
+        <div class="review-card">
+            <h3>9/10 Outstanding 😃</h3>
+            <p> Cooking classes were really fun, we learned many new simple and healthy recipes. Seeing smile on the faces when we served food to shelters were heartwarming. <a href="volunteer.html">See More</a></p>
+            <p class="reviewer">- Shaveen F, 21 Nov, 2024</p>
+        </div>
+        <div class="review-card">
+            <h3>9/10 Unforgettable 😊</h3>
+            <p>Parkrun was a great way to stay active and support a cause. They help you providing running coach, snacks and water. <a href="volunteer.html">See More</a></p>
+            <p class="reviewer">- Mehak K.S, 24 Oct, 2025</p>
+        </div>
+        <div class="box"> <a href= "volunteer.html"> See all 597 Reviews </a>
+            </div>
+    </section>
+    
+    <section class="feedback">
+        <h2>Send Us Your Review</h2>
+        <textarea placeholder="Write your review here..."></textarea>
+        <div class="emoji-rating">
+                <label>
+                    <input type="radio" name="rating" value="5">
+                    <span>😊</span>
+                </label>
+                <label>
+                    <input type="radio" name="rating" value="4">
+                    <span>😃</span>
+                </label>
+                <label>
+                    <input type="radio" name="rating" value="3">
+                    <span>😐</span>
+                </label>
+                <label>
+                    <input type="radio" name="rating" value="2">
+                    <span>😞</span>
+                </label>
+                <label>
+                    <input type="radio" name="rating" value="1">
+                    <span>😭</span>
+                </label>
+        </div>
+            
+        <button class="submit-btn">Send Feedback</button>
+        <button class="cancel-btn">Cancel</button>
+    </section>
+    <a href="#" class="go-to-top">
+        <img src="img/gotop.png" alt="go-to-top">
+    </a>
+    <footer>
+        <div class="box-2"> <a href="https://w2107392.users.ecs.westminster.ac.uk/zyren/pageEditor_ST1.html"> Student 1 Page Editor</a>
+        </div>
+        <p> Privacy Policy | Cookie Policy | Terms & Conditions </p>
+        <p>  ©2025 Good Health and Well-Being By Zyren </p>
+    </footer>
+</body>
+</html>
